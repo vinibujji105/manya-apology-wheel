@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Ways to Say Sorry - Manya</title>
+</head>
+<body style="margin:0;background:#10091b">
+
+<div id="manya-world">
+<style>
+#manya-world {
+  background:radial-gradient(circle,#351746,#10091b 75%);
+  color:white;padding:24px 12px;border-radius:22px;
+  text-align:center;font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+#manya-world h1 {color:#e8c77d;letter-spacing:2px}
+#manya-world .pink {color:#e5b5ed}
+#manya-world .gold {color:#f0d38b}
+#manya-world button {
+  background:#e8c77d;color:#241333;border:0;
+  padding:16px 25px;border-radius:35px;
+  font-weight:bold;font-size:17px;margin:18px auto;
+}
+#manya-world .heart {
+  display:inline-block;animation:float 2s infinite ease-in-out;
+}
+@keyframes float {
+  50% {transform:translateY(-12px) rotate(8deg)}
+}
+#manya-wheel {
+  width:min(85vw,360px);height:auto;
+  border-radius:50%;box-shadow:0 0 25px #b58a42;
+}
+#manya-main {display:none}
+#manya-result {font-size:20px;color:#f0d38b;min-height:65px}
+</style>
+
+<div id="manya-intro">
+  <div style="font-size:48px" class="heart">💗</div>
+  <h1>A LITTLE SURPRISE</h1>
+  <h2 class="gold">Hey, Manya! ❤️</h2>
+  <p class="pink" style="font-size:19px">
+    I made something special for you.
+  </p>
+  <p class="gold">A little world made just for you ✨</p>
+  <div style="font-size:32px">💗 ✨ 💗</div>
+  <button id="manya-open">OPEN YOUR SURPRISE ❤️</button>
+  <p class="pink">Made with love for you</p>
+</div>
+
+<div id="manya-main">
+  <h1>❤️ 100 WAYS TO SAY SORRY ❤️</h1>
+  <h2 class="pink">For Manya — My kandaaa 💗</h2>
+  <p class="gold">Every message comes with care ✨</p>
+  <div style="position:relative;width:min(85vw,360px);margin:25px auto">
+    <div style="position:absolute;top:-13px;left:50%;
+    transform:translateX(-50%);font-size:30px;z-index:2">▼</div>
+    <canvas id="manya-wheel" width="500" height="500"></canvas>
+  </div>
+  <div id="manya-result">Tap below to spin ❤️</div>
+  <button id="manya-spin">SPIN THE WHEEL ❤️</button>
+  <p class="pink">Made with love for Manya ✨</p>
+</div>
+</div>
+
+<script>
+(function(){
+const root=document.getElementById("manya-world");
+if(root.dataset.ready)return;
+root.dataset.ready="yes";
+
+root.querySelector("#manya-open").onclick=()=>{
+  root.querySelector("#manya-intro").style.display="none";
+  root.querySelector("#manya-main").style.display="block";
+  draw();
+};
+
+const canvas=root.querySelector("#manya-wheel");
+const ctx=canvas.getContext("2d");
+const messages=["I'm truly sorry \u2764\ufe0f", "Please forgive me \ud83d\udc97", "I should have listened", "Your feelings matter", "I never meant to hurt you", "I want to understand", "I'll communicate better", "You deserve honesty", "I should have been patient", "I value your trust", "I regret my mistake", "I want to make things right", "Thank you for understanding", "I'll learn from this", "I should have been more thoughtful", "I'm sorry, Manya", "You deserve my attention", "I respect your feelings", "I'll try to do better", "Please hear me out", "I should have explained", "I appreciate you", "I'll be more careful", "I'm sorry for disappointing you", "You matter to me", "I should have been kinder", "I'll listen without interrupting", "I respect your space", "I want to rebuild trust", "I could have handled it better", "Thank you for your patience", "I am taking responsibility", "I should not have assumed", "I want to be honest", "I'll think before speaking", "I understand your point", "I'm sorry for the confusion", "I should have checked", "I'll respect your boundaries", "I appreciate your honesty", "I should have been clearer", "I want to make amends", "I'll be more considerate", "I hear you", "I should have kept my promise", "I'm sorry for being careless", "I'll give you time", "Your voice matters", "I should have paid attention", "I want to improve", "I regret my words", "I should have asked", "I'll be more supportive", "I'm sorry for the delay", "I understand why you're upset", "I'll respect your decision", "I should have been present", "I value our conversations", "I'll work on my mistakes", "I'm sorry for the misunderstanding", "I should have shown more care", "I'll be more responsible", "I appreciate your kindness", "I want to listen", "I'll avoid repeating this", "I should have been honest", "I'm sorry for my reaction", "I respect your perspective", "I'll communicate with care", "I should have made time", "I want to earn your trust", "I appreciate your patience", "I'll be more mindful", "I should have considered your feelings", "I'm sorry for my behaviour", "I'll do better next time", "I understand your concerns", "I should have been gentler", "I'll take your words seriously", "I appreciate you, Manya", "I want to resolve this calmly", "I'll respect your feelings", "I should have been thoughtful", "I'm sorry for my mistake", "I'll be more understanding", "I value your trust", "I should have listened carefully", "I'll make an effort", "I want to learn and grow", "I'm sorry for the hurt", "I'll be more attentive", "You deserve respect", "I should have communicated sooner", "I'll be patient", "I'm sorry for my part", "I want to make peace", "I'll show more consideration", "I appreciate you listening", "I'll take responsibility", "I'm sorry, Manya \u2764\ufe0f"];
+let rotation=0,busy=false;
+
+function draw(){
+ ctx.clearRect(0,0,500,500);
+ ctx.save();
+ ctx.translate(250,250);
+ ctx.rotate(rotation);
+ for(let i=0;i<100;i++){
+   const a=i*Math.PI*2/100;
+   const b=(i+1)*Math.PI*2/100;
+   ctx.beginPath();
+   ctx.moveTo(0,0);
+   ctx.arc(0,0,230,a,b);
+   ctx.closePath();
+   ctx.fillStyle=i%2?"#21132f":"#422354";
+   ctx.fill();
+   ctx.strokeStyle="#d9b66e";
+   ctx.lineWidth=1.5;
+   ctx.stroke();
+ }
+ ctx.beginPath();
+ ctx.arc(0,0,125,0,Math.PI*2);
+ ctx.fillStyle="#10091b";
+ ctx.fill();
+ ctx.strokeStyle="#e8c77d";
+ ctx.lineWidth=4;
+ ctx.stroke();
+ ctx.fillStyle="#f0d38b";
+ ctx.textAlign="center";
+ ctx.font="bold 23px Arial";
+ ctx.fillText("100 WAYS",0,-12);
+ ctx.fillText("TO SAY SORRY",0,22);
+ ctx.restore();
+}
+
+root.querySelector("#manya-spin").onclick=()=>{
+ if(busy)return;
+ busy=true;
+ const chosen=Math.floor(Math.random()*messages.length);
+ const start=rotation;
+ const target=start+Math.PI*2*6+Math.random()*Math.PI*2;
+ const begin=performance.now();
+
+ function animate(now){
+   const t=Math.min((now-begin)/4000,1);
+   const eased=1-Math.pow(1-t,4);
+   rotation=start+(target-start)*eased;
+   draw();
+   if(t<1)requestAnimationFrame(animate);
+   else{
+     root.querySelector("#manya-result").textContent=messages[chosen];
+     busy=false;
+   }
+ }
+ requestAnimationFrame(animate);
+};
+})();
+</script>
+
+</body>
+</html>
